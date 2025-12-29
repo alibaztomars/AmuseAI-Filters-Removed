@@ -345,4 +345,11 @@ site/
 
 docker-test-output/*
 
-*.otf
+
+# Custom Ignores
+LocalPackages/
+Amuse.UI/bin/
+Amuse.UI/obj/
+
+# Allow Fonts in Amuse.UI (required for build)
+!Amuse.UI/Fonts/*.otf

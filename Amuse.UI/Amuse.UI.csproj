@@ -38,7 +38,7 @@
     <PackageReference Include="WinPixEventRuntime" Version="1.0.240308001" />
     <PackageReference Include="Microsoft.AI.DirectML" Version="1.15.4" />
     <PackageReference Include="Microsoft.ML.OnnxRuntime.Managed" Version="1.23.0-dev-20250603-0558-cd5133371" />
-    <PackageReference Include="Microsoft.ML.OnnxRuntime.MIGraphX.Windows" Version="1.23.0-dev-20250603-0558-cd5133371" />
+    <!-- MIGraphX support is provided via custom OrtMIGraphXProviderOptions.cs in Extensions folder -->
   </ItemGroup>
 
 

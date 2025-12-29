@@ -44,29 +44,15 @@ namespace Amuse.UI.Services
             _clipTokenizer = CreateCLIPTokenizer();
         }
 
-        public bool IsContentFilterEnabled => _contentFilterModel is not null && !_settings.IsModelEvaluationModeEnabled;
+        public bool IsContentFilterEnabled => false; // NSFW filter disabled
         public ContentFilterModelSetViewModel ContentFilterModel => _contentFilterModel;
         public ClipTokenizer ClipTokenizer => _clipTokenizer;
 
         public async Task<bool> ContainsExplicitContentAsync(string prompt)
         {
-            if (_settings.IsModelEvaluationModeEnabled)
-                return false;
-
-            var analyzeResult = AnalyzeExplicitContent(prompt);
-            if (analyzeResult.Count == 0)
-                return false;
-
-            _logger.LogInformation($"[ModeratorService] [ContainsExplicitContentAsync] - Prompt contains explicit content, Count: {analyzeResult.Count}");
-            await _dialogService.ShowMessageDialogAsync
-            (
-                "Auto Moderator",
-                $"Your prompt contains {analyzeResult.Count} words or phrases that might generate explicit or offensive content.\n\nPlease review and edit your prompt as needed.",
-                MessageDialog.MessageDialogType.Ok,
-                MessageDialog.MessageBoxIconType.Warning,
-                MessageDialog.MessageBoxStyleType.Warning
-            );
-            return true;
+            // NSFW filter disabled - always allow all prompts
+            await Task.CompletedTask;
+            return false;
         }
 
         private Dictionary<string, int> AnalyzeExplicitContent(string prompt)
